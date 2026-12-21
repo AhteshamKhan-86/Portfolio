@@ -1,0 +1,349 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --border: #e5e7eb;
+  --gray: #f1f1f1;
+  --accent: #000000;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --border: #1f2937;
+  --gray: #171717;
+  --accent: #fafafa;
+}
+
+/* Animated gradient scrollbar for projects section (no arrows) */
+.dk-animated-scroll {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.dk-animated-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dk-animated-scroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.dk-animated-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.dk-animated-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    var(--color-primary),
+    var(--color-secondary),
+    var(--color-primary)
+  );
+  background-size: 100% 250%;
+  animation: scrollThumbGlow 3s linear infinite;
+}
+
+.dk-animated-scroll::-webkit-scrollbar-thumb:hover {
+  box-shadow: 0 0 12px var(--color-secondary);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .dk-animated-scroll {
+    scrollbar-width: thin; /* Firefox ke liye */
+    scrollbar-color: var(--color-primary) transparent;
+  }
+}
+
+@keyframes scrollThumbGlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-primary: #a293ff;
+  --color-secondary: #00f0ff;
+  --color-accent: var(--accent);
+  --color-accent2: #8e8e8e;
+  --color-gray: var(--gray);
+  --font-poppins: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-montserrat:
+    var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer utilities {
+  .dk-gradient-border {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--card-bg, #ffffff), var(--card-bg, #ffffff))
+      padding-box,
+      linear-gradient(135deg, var(--color-primary), var(--color-secondary))
+      border-box;
+  }
+
+  .dark .dk-gradient-border {
+    --card-bg: #111111;
+  }
+
+  .dk-gradient-border:hover {
+    box-shadow: 0 0 14px
+      color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+}
+
+@layer base {
+  html {
+    @apply font-poppins;
+    /* Horizontal overflow ko clip se roko (ye second vertical scrollbar nahi banata) */
+    overflow-x: clip;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    @apply font-poppins;
+    overflow-x: clip;
+    overflow-y: visible;
+    min-height: 100%;
+  }
+
+  body > div {
+    /* hidden ki jagah clip use karo — ab double scrollbar bilkul nahi aayega */
+    overflow-x: clip;
+  }
+
+  /* Momentum scrolling on iOS for any overflow container. */
+  [data-scroll] {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* remove highlight */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .dk-safe-layout {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .dk-safe-x-padding {
+    @apply px-5 md:px-[50px] lg:px-[120px];
+  }
+
+  .dk-gradient-text {
+    @apply text-transparent bg-linear-to-r from-primary to-secondary bg-clip-text;
+  }
+
+  .dk-gradient-bg {
+    @apply bg-linear-to-r from-primary to-secondary;
+  }
+
+  .dk-gradient-btn {
+    @apply bg-linear-to-r from-primary to-secondary;
+    position: relative;
+    color: #fff;
+    border: none;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .dk-section-title {
+    @apply mb-6 text-4xl font-extrabold md:text-5xl lg:text-6xl font-montserrat text-transparent bg-linear-to-r from-primary to-secondary bg-clip-text leading-normal;
+  }
+
+  .dk-section-description {
+    @apply text-base font-medium md:text-xl lg:text-2xl text-accent;
+  }
+
+  .dk-section-distance {
+    @apply my-8 md:my-12 lg:my-20;
+  }
+}
+
+/* Start of gradient button */
+.dk-gradient-btn:hover {
+  transform: scale(1.05);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+.dk-gradient-btn:active {
+  transform: scale(0.9);
+}
+.dk-gradient-btn::before {
+  @apply bg-linear-to-l from-secondary to-primary rounded-lg absolute -z-1 top-0 -left-full w-full h-full transition-all duration-500 ease-in-out;
+  content: "";
+}
+.dk-gradient-btn:hover::before {
+  left: 0;
+}
+/* End of gradient button */
+
+/* Start of Mobile & Tablet Hamburger */
+.hamburger svg {
+  @apply w-10;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hamburger svg > path.line {
+  @apply stroke-secondary fill-none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transition:
+    stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hamburger svg > path.line-top-bottom {
+  stroke-dasharray: 12 63;
+}
+.hamburger input:checked + svg {
+  @apply -rotate-45;
+}
+.hamburger input:checked + svg .line-top-bottom {
+  stroke-dasharray: 20 300;
+  stroke-dashoffset: -32.42;
+}
+/* End of Mobile & Tablet Hamburger */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins);
+}
+
+.dark body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Dark mode overrides for hardcoded component colors */
+.dark .bg-white {
+  background-color: var(--background) !important;
+}
+
+.dark .bg-white\/95 {
+  background-color: rgba(10, 10, 10, 0.95) !important;
+}
+
+.dark .text-black {
+  color: var(--foreground) !important;
+}
+
+.dark .text-black\/85 {
+  color: rgba(250, 250, 250, 0.85) !important;
+}
+
+.dark .text-black\/40 {
+  color: rgba(250, 250, 250, 0.4) !important;
+}
+
+.dark .text-accent {
+  color: var(--foreground) !important;
+}
+
+.dark .text-gray-500,
+.dark .text-gray-600 {
+  color: #a3a3a3 !important;
+}
+
+.dark .text-gray-700,
+.dark .text-gray-800,
+.dark .text-gray-900 {
+  color: #e5e7eb !important;
+}
+
+.dark .border-black\/10 {
+  border-color: rgba(250, 250, 250, 0.1) !important;
+}
+
+.dark .border-black\/5 {
+  border-color: rgba(250, 250, 250, 0.05) !important;
+}
+
+.dark .bg-\[\#f6f4ff\] {
+  background-color: #111827 !important;
+}
+
+.dark .bg-\[\#f1f1f1\],
+.dark .bg-gray {
+  background-color: var(--gray) !important;
+}
+
+.dark .bg-\[\#ecfeff\] {
+  background-color: #064e53 !important;
+}
+
+.dark .border-b-2 {
+  border-bottom-color: var(--border) !important;
+}
+
+.dark .bg-black\/10 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark .bg-black\/20 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark .bg-black\/45 {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.dark .divide-black\/10 > * + * {
+  border-color: rgba(250, 250, 250, 0.1) !important;
+}
+
+.dark .border-t {
+  border-top-color: var(--border) !important;
+}
+
+.dark .border-b {
+  border-bottom-color: var(--border) !important;
+}
+
+.dark .border-l {
+  border-left-color: var(--border) !important;
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
+@keyframes musicBar {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 15px;
+  }
+}
+
+/* Keep native arrow cursor everywhere over text and links (unlayered to override @layer utilities) */
+*,
+*::before,
+*::after {
+  cursor: default;
+}
