@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { BsVolumeMute, BsX } from "react-icons/bs";
 import { usePreloaderReady } from "@/components/preloader";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const TARGET_VOLUME = 0.18;
 
 const MusicToggleWithToast = () => {
@@ -91,7 +92,12 @@ const MusicToggleWithToast = () => {
 
   return createPortal(
     <>
-      <audio ref={audioRef} src="/audio/Music.mp3" loop preload="none">
+      <audio
+        ref={audioRef}
+        src={`${BASE_PATH}/audio/Music.mp3`}
+        loop
+        preload="none"
+      >
         <track kind="captions" />
       </audio>
 

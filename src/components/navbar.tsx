@@ -12,6 +12,7 @@ import BrandIcon from "./brand-icon";
 import ThemeToggle from "./theme-toggle";
 
 const MENU_EASE = [0.76, 0, 0.24, 1] as const;
+const RESUME_HREF = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${CONFIG.resume.downloadUrl}`;
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -57,7 +58,7 @@ const Navbar = () => {
             <ThemeToggle />
             <a
               className="hidden sm:inline-flex px-5 py-2 text-sm md:text-base font-semibold text-white dk-gradient-btn rounded-xl"
-              href={CONFIG.resume.downloadUrl}
+              href={RESUME_HREF}
               download={CONFIG.resume.fileName}
             >
               Resume
