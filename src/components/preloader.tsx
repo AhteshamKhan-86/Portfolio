@@ -19,6 +19,7 @@ import { CONFIG } from "@/config";
 const PRELOADER_DURATION_MS = 3000;
 const PROGRESS_DURATION_MS = 2700;
 const EXIT_DURATION_S = 0.5;
+const PRELOADER_SEEN_KEY = "portfolio_preloader_seen";
 
 const PreloaderContext = createContext<boolean>(true);
 
@@ -37,6 +38,14 @@ export const PreloaderProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   useEffect(() => {
+    // Skip the 3-second intro if the user already saw it in this tab (e.g. page switch)
+    if (sessionStorage.getItem(PRELOADER_SEEN_KEY) === "true") {
+      setIsVisible(false);
+      setIsReady(true);
+      return;
+    }
+    sessionStorage.setItem(PRELOADER_SEEN_KEY, "true");
+
     lockBodyScroll();
 
     let rafId = 0;

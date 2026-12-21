@@ -5,7 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BsFileEarmarkPerson } from "react-icons/bs";
-import { useBodyScrollLock } from "@/components/useBodyScrollLock";
+import {
+  forceUnlockBodyScroll,
+  useBodyScrollLock,
+} from "@/components/useBodyScrollLock";
 import { CONFIG } from "@/config";
 import { NAVIGATION_LINKS } from "@/constant/navigation";
 import BrandIcon from "./brand-icon";
@@ -24,6 +27,35 @@ const Navbar = () => {
 
   const closeMenu = (): void => {
     setIsMenuOpen(false);
+    forceUnlockBodyScroll();
+  };
+
+  const handleNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ): void => {
+    closeMenu();
+
+    const isHomePage = pathname === "/";
+    if (isHomePage && href === "/") {
+      event.preventDefault();
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      return;
+    }
+
+    if (isHomePage && href.startsWith("/#")) {
+      const targetId = href.slice(2);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        event.preventDefault();
+        requestAnimationFrame(() => {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          window.history.pushState(null, "", href);
+        });
+      }
+    }
   };
 
   useEffect(() => {
@@ -138,7 +170,9 @@ const Navbar = () => {
                         >
                           <Link
                             href={link.href}
-                            onClick={closeMenu}
+                            onClick={(event) =>
+                              handleNavClick(event, link.href)
+                            }
                             className="group flex items-center justify-between py-1.5"
                           >
                             <div className="flex items-center gap-3.5">
@@ -182,7 +216,7 @@ const Navbar = () => {
                 className="flex flex-col gap-6 border-t border-black/10 pt-6"
               >
                 <a
-                  href={CONFIG.resume.downloadUrl}
+                  href={RESUME_HREF}
                   download={CONFIG.resume.fileName}
                   onClick={closeMenu}
                   className="flex items-center justify-between rounded-xl px-5 py-3 text-base font-semibold text-white dk-gradient-btn"
