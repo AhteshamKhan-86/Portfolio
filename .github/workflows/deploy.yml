@@ -32,7 +32,7 @@ jobs:
 
       - name: Build static site
         env:
-          NEXT_PUBLIC_APP_URL: https://ahteshamkhan-86.github.io/Portfolio
+          NEXT_PUBLIC_PORTFOLIO_URL: https://ahteshamkhan-86.github.io/Portfolio
           NEXT_PUBLIC_BASE_PATH: /Portfolio
         run: npm run build
 
