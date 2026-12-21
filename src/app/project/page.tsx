@@ -7,6 +7,7 @@ import { FiFigma } from "react-icons/fi";
 import MotionWrapper from "@/components/motion-wrapper";
 import SectionHeader from "@/components/section-header";
 import { CONFIG } from "@/config";
+import { withBasePath } from "@/constant/assets";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -52,7 +53,11 @@ export default function Project() {
                   <div className="relative overflow-hidden rounded-tl-2xl rounded-tr-2xl">
                     <Image
                       className="object-contain size-full"
-                      src={project.image}
+                      src={
+                        typeof project.image === "string"
+                          ? withBasePath(project.image)
+                          : project.image
+                      }
                       alt={`${project.title} thumbnail`}
                       width={400}
                       height={200}

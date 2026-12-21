@@ -11,7 +11,7 @@ import { useInView } from "react-intersection-observer";
 import MotionWrapper from "@/components/motion-wrapper";
 import SectionHeader from "@/components/section-header";
 import { CONFIG } from "@/config";
-import { ASSETS } from "@/constant/assets";
+import { ASSETS, withBasePath } from "@/constant/assets";
 
 const tabs: { name: string; image: string; data: Config["projects"] }[] = [
   {
@@ -130,7 +130,11 @@ const MyLatestProjectSection = () => {
                             >
                               <Image
                                 className="object-contain w-full h-auto"
-                                src={item.image}
+                                src={
+                                  typeof item.image === "string"
+                                    ? withBasePath(item.image)
+                                    : item.image
+                                }
                                 alt={`${item.title} project image`}
                                 width={441}
                                 height={261}

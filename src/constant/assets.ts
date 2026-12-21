@@ -1,3 +1,13 @@
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** Prefix public/ asset paths with basePath for subpath deployments (e.g. GitHub Pages). */
+export const withBasePath = (path: string): string => {
+  if (!BASE_PATH || !path.startsWith("/") || path.startsWith(`${BASE_PATH}/`)) {
+    return path;
+  }
+  return `${BASE_PATH}${path}`;
+};
+
 export const ASSETS = {
   home: {
     hero: {
